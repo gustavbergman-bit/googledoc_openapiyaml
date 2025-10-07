@@ -1,0 +1,48 @@
+openapi: 3.0.1
+info:
+  title: Customer Document Generator
+  description: Create a new Google Doc from a template with placeholders replaced.
+  version: 1.0.0
+servers:
+  - url: https://script.google.com/macros/s/AKfycbyqdUK8Eow670IOtU4tk7REzRmxqHnTtwRexRjP1NAPINnxW7JAsaQWItHZdtaXXsyq/exec
+paths:
+  /:
+    post:
+      summary: Generate a new document for a customer
+      operationId: generateDocument
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                customer:
+                  type: string
+                  description: Name of the customer
+                date:
+                  type: string
+                  description: Full date
+                address:
+                  type: string
+                  description: address
+              required:
+                - customer
+                - date
+                - address
+      responses:
+        '200':
+          description: Document successfully created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  newFileUrl:
+                    type: string
+                    description: URL to the new Google Doc
+                  newFileId:
+                    type: string
+                    description: ID of the new Google Doc
